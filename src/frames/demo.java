@@ -1,0 +1,55 @@
+package frames;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+
+		WebDriver driver=new ChromeDriver();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		//https://demo.automationtesting.in/Frames.html
+		driver.get("https://ui.vision/demo/webtest/frames/");
+		driver.manage().window().maximize();
+		
+		//Frame1
+		WebElement frame1=driver.findElement(By.xpath("//frame[@src='frame_1.html']"));
+		driver.switchTo().frame(frame1);
+		driver.findElement(By.xpath("//input[@name='mytext1']")).sendKeys("Welcome");
+		
+		driver.switchTo().defaultContent();
+		
+		//Frame2`
+		WebElement frame2=driver.findElement(By.xpath("//frame[@src='frame_2.html']"));
+		driver.switchTo().frame(frame2);
+		driver.findElement(By.xpath("//input[@name='mytext2']")).sendKeys("Automation");
+		
+		driver.switchTo().defaultContent();
+		
+		//frame3
+		WebElement frame3=driver.findElement(By.xpath("//frame[@src='frame_3.html']"));
+		driver.switchTo().frame(frame3);
+		driver.findElement(By.xpath("//input[@name='mytext3']")).sendKeys("programming");
+		
+		//swith to inner frame (part of frame3)
+		driver.switchTo().frame(0);  // switched to inner frame
+		
+		driver.findElement(By.xpath("//div[@id='i9']//div[@class='AB7Lab Id5V1']")).click();		
+		driver.findElement(By.xpath("//label[normalize-space()='Web Testing']")).click();
+		driver.switchTo().defaultContent();
+		
+		//frame4
+		WebElement frame4=driver.findElement(By.xpath("//frame[@src='frame_4.html']"));
+        driver.switchTo().frame(frame4);
+		driver.findElement(By.xpath("//input[@name='mytext4']")).sendKeys("Thank you ");
+Thread.sleep(5000);
+driver.close();		
+		}
+
+}

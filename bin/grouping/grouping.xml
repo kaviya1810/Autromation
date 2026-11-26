@@ -1,0 +1,20 @@
+
+<suite name="groupingsuite">
+<test name="groupingtests">
+<classes>
+<groups>
+<run>
+<include name="regression"/> 
+ <exclude name="functional"/>
+</run>
+</groups>
+ 
+<class name="grouping.logintest"/>
+<class name="grouping.signuptest"/>
+<class name="grouping.paymenttest"/>
+</classes>
+</test>
+</suite>
+
+
+ 
